@@ -1,189 +1,210 @@
 # 🔍 Automated Visual Quality Inspection System
 
-**Building a standardized industrial image dataset for automated defect classification using Python and Computer Vision.**
+A computer vision project focused on preparing industrial component images for automated identification of defective and non-defective products.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-Image%20Processing-orange)
-![Dataset](https://img.shields.io/badge/Dataset-MVTec%20AD-green)
+![CNN](https://img.shields.io/badge/Deep%20Learning-CNN-green)
 ![Jupyter](https://img.shields.io/badge/Development-Jupyter-orange)
-![Status](https://img.shields.io/badge/Status-Preprocessing%20Completed-success)
+![Status](https://img.shields.io/badge/Preprocessing-Completed-success)
 
----
+## 📑 Table of Contents
 
-## 📌 About the Project
+- [Project Overview](#-project-overview)
+- [Problem Statement](#-problem-statement)
+- [Dataset Description](#-dataset-description)
+- [Technology Stack](#️-technology-stack)
+- [Preprocessing Workflow](#-preprocessing-workflow)
+- [Dataset Results](#-dataset-results)
+- [Project Structure](#-project-structure)
+- [Installation and Execution](#-installation-and-execution)
+- [Verification](#-verification)
+- [Future Scope](#-future-scope)
+- [Project Status](#-project-status)
 
-Quality inspection is an important part of manufacturing. Identifying defective products manually can be time-consuming and inconsistent, particularly when products have different shapes, textures, and surface characteristics.
+## 🎯 Project Overview
 
-This project develops a dataset preparation workflow for an automated visual inspection system. It brings together industrial images from different product categories, organizes them based on their quality condition, and prepares them in a consistent format for subsequent machine learning applications.
+In manufacturing environments, product quality inspection plays an important role in identifying damaged or defective components before they reach customers.
 
-The current implementation concentrates on **dataset preparation, image processing, and data verification**.
+Manual inspection can be time-consuming and may produce inconsistent results. This project aims to establish the data preparation foundation for an automated visual inspection system using computer vision and deep learning.
 
-## 🎯 Project Objectives
+Images collected from different industrial component categories are combined into a unified dataset containing two classes:
 
-- Build a unified dataset from multiple industrial product categories.
-- Organize images into good and defective classes.
-- Examine image properties and dataset distribution.
-- Create separate training, validation, and testing datasets.
-- Standardize image dimensions and color representation.
-- Demonstrate numerical image normalization.
-- Validate the final dataset before further development.
+- **Good:** Images of non-defective components.
+- **Defective:** Images of components containing visible defects.
 
-## 🗃️ Dataset Information
+The current phase focuses on dataset organization, image preprocessing, visualization, and verification.
 
-**Dataset:** MVTec Anomaly Detection (MVTec AD)
+## ⚠️ Problem Statement
 
-The dataset provides industrial images from 15 product categories, covering different materials, components, and product types.
+Industrial components can have different shapes, textures, surfaces, and defect characteristics.
 
-The categories included are:
+A visual inspection system must be able to work with images from multiple component categories while maintaining consistent input dimensions and image formats.
 
-`bottle`, `cable`, `capsule`, `carpet`, `grid`, `hazelnut`, `leather`, `metal_nut`, `pill`, `screw`, `tile`, `toothbrush`, `transistor`, `wood`, and `zipper`.
+The objective is to prepare a combined image dataset that can be used as input for a future CNN-based defect classification system.
 
-### Dataset Summary
+## 🗂 Dataset Description
 
-| Class | Image Count |
-|---|---:|
-| Good | 4,062 |
-| Defective | 1,258 |
-| **Total** | **5,320** |
+The dataset contains industrial component images collected from multiple product categories.
 
-The original category structure is reorganized into a binary classification dataset. Images belonging to different product categories are included in the same two classes.
+Instead of maintaining separate datasets for individual components, the images are consolidated into a common binary classification structure.
 
-## 🧰 Technologies Used
+### Dataset Classes
 
-| Technology | Application |
+| Class | Description |
 |---|---|
-| Python | Main programming language |
-| Pillow | Image loading, conversion, and resizing |
-| NumPy | Numerical image operations |
-| Pandas | Dataset analysis and metadata management |
-| Matplotlib | Data visualization |
-| Scikit-learn | Stratified dataset splitting |
-| Jupyter Notebook | Interactive development |
-| VS Code | Project development environment |
-| Git & GitHub | Version control and project hosting |
+| Good | Non-defective industrial component images |
+| Defective | Industrial component images containing defects |
 
-## 🔄 Implementation Workflow
+### Dataset Organization
 
-The project follows a structured workflow, starting with the original dataset and ending with verified processed images.
+```text
+dataset/
+│
+├── good/
+│   ├── image_001
+│   ├── image_002
+│   └── ...
+│
+└── defective/
+    ├── image_001
+    ├── image_002
+    └── ...
+```
 
-### 1. Dataset Collection and Organization
+### Dataset Characteristics
 
-The MVTec AD dataset is used as the source of industrial images.
+- Multiple industrial component categories.
+- Both defective and non-defective samples.
+- Combined binary classification structure.
+- Category-wise image inspection.
+- Separate training, validation, and testing datasets.
 
-Images are collected from the available training and testing directories. Defect-free images are assigned to the `good` class, while images containing defects are assigned to the `defective` class.
+## 🛠️ Technology Stack
 
-The original files are copied into a consolidated directory, preserving the source dataset.
+| Purpose | Technology |
+|---|---|
+| Programming Language | Python |
+| Image Processing | Pillow, OpenCV |
+| Numerical Operations | NumPy |
+| Dataset Management | Pandas |
+| Visualization | Matplotlib |
+| Data Splitting | Scikit-learn |
+| Development | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
 
-### 2. Dataset Exploration
+## ⚙️ Preprocessing Workflow
 
-The combined dataset is examined to understand its structure and composition.
+The preprocessing workflow is designed to transform the collected industrial images into a consistent dataset.
 
-The analysis includes:
+### 1️⃣ Dataset Inspection
 
-- Image counts for individual product categories.
-- Total good and defective image counts.
-- Distribution of images across categories.
-- Class distribution and imbalance.
-- Image dimensions and color modes.
+- Examine the available component categories.
+- Identify good and defective image folders.
+- Count images category-wise.
+- Inspect the dataset directory structure.
+- Identify unreadable or invalid images.
 
-Metadata and analysis reports are generated to maintain a record of the dataset.
+### 2️⃣ Dataset Combination
 
-### 3. Dataset Partitioning
+Images from individual component categories are consolidated into two main classes.
 
-The consolidated images are divided into three subsets using stratified sampling.
+- Collect non-defective images into `good`.
+- Collect defective images into `defective`.
+- Maintain unique filenames to avoid overwriting.
+- Preserve the original dataset.
+- Maintain image metadata for tracking.
 
-| Subset | Allocation | Number of Images |
+### 3️⃣ Category-wise Visualization
+
+Visual inspection is performed to understand the differences between normal and defective component images.
+
+- Display good and defective samples.
+- Examine images from individual categories.
+- Visually identify defect characteristics.
+- Compare normal and defective surface conditions.
+
+### 4️⃣ Dataset Splitting
+
+The combined dataset is organized into three subsets.
+
+| Dataset | Percentage | Images |
 |---|---:|---:|
 | Training | 70% | 3,724 |
 | Validation | 15% | 798 |
 | Testing | 15% | 798 |
 | **Total** | **100%** | **5,320** |
 
-The splitting process uses a fixed random state of `42` to make the partition reproducible.
+Stratified sampling is used to maintain the class distribution across the subsets.
 
-Stratification helps preserve the good and defective class proportions across the three subsets.
+### 5️⃣ Image Preprocessing
 
-### 4. Image Standardization
+Images are standardized to maintain consistency before future model development.
 
-Images from the dataset may have different dimensions and color modes. These variations are handled through a common preprocessing procedure.
+| Operation | Configuration |
+|---|---|
+| Image Loading | Supported image formats |
+| Color Conversion | RGB |
+| Image Resizing | 256 × 256 pixels |
+| Image Output | PNG |
+| Resampling | LANCZOS |
 
-The operations include:
+### 6️⃣ Dataset Verification
 
-- Loading supported image formats.
-- Converting images into RGB color mode.
-- Resizing images to 256 × 256 pixels.
-- Saving the resulting images in PNG format.
+The final dataset undergoes verification to ensure that preprocessing has been completed correctly.
 
-LANCZOS resampling is used during resizing to maintain image quality.
+- Check image readability.
+- Verify image dimensions.
+- Validate RGB color mode.
+- Check the number of images in each class.
+- Identify invalid or incorrectly processed images.
 
-### 5. Pixel Normalization
+## 📊 Dataset Results
 
-Pixel normalization is demonstrated using a sample processed image.
+### Overall Dataset Distribution
 
-The original pixel values are represented in the range 0–255. They are converted into floating-point values between 0 and 1 using:
+| Class | Number of Images |
+|---|---:|
+| Good | 4,062 |
+| Defective | 1,258 |
+| **Total** | **5,320** |
 
-```python
-normalized_image = image_array.astype(np.float32) / 255.0
-```
+### Training, Validation and Testing Distribution
 
-This makes the image representation suitable for numerical operations commonly used in deep learning workflows.
-
-The normalization demonstration creates a NumPy array; the processed PNG files remain RGB images with `uint8` values.
-
-### 6. Dataset Validation
-
-A final verification procedure checks the processed images.
-
-The following properties are validated:
-
-- Image readability.
-- Correct image dimensions.
-- RGB color representation.
-- Expected image counts.
-- Processing and verification errors.
-
-This step ensures that the prepared dataset is consistent and ready for subsequent development.
-
-## 📈 Experimental Results
-
-The preprocessing workflow was executed across all 15 product categories.
-
-### Dataset Partition Results
-
-| Split | Good | Defective | Total |
+| Dataset | Good | Defective | Total |
 |---|---:|---:|---:|
 | Training | 2,843 | 881 | 3,724 |
 | Validation | 610 | 188 | 798 |
 | Testing | 609 | 189 | 798 |
-| **Overall** | **4,062** | **1,258** | **5,320** |
+| **Total** | **4,062** | **1,258** | **5,320** |
 
-### Final Image Verification
+### Preprocessing Verification
 
-| Property | Verified Result |
+| Verification | Result |
 |---|---|
-| Total images processed | 5,320 |
+| Total images | 5,320 |
 | Image resolution | 256 × 256 |
 | Color mode | RGB |
 | Processing errors | 0 |
 | Verification errors | 0 |
-| Categories included | 15 |
 
-<badge color="success">5,320 images successfully verified</badge>
+<badge color="success">All processed images successfully verified</badge>
 
-## 📂 Repository Organization
+## 📁 Project Structure
 
 ```text
 Automated-Visual-Quality-Inspection/
 │
-├── dataset/                         # Local dataset files (excluded from Git)
-│   ├── raw/
+├── dataset/
 │   ├── combined/
 │   │   ├── good/
 │   │   └── defective/
+│   │
 │   ├── split/
 │   │   ├── train/
 │   │   ├── validation/
 │   │   └── test/
+│   │
 │   └── processed/
 │       ├── train/
 │       ├── validation/
@@ -212,16 +233,9 @@ Automated-Visual-Quality-Inspection/
 └── README.md
 ```
 
-The dataset and virtual environment are excluded from version control to avoid uploading large files. The notebooks, scripts, reports, and configuration files are maintained in the repository.
+Large dataset files and the virtual environment are excluded from GitHub. The source code, notebooks, reports, and documentation are maintained in the repository.
 
-## ⚙️ Installation and Execution
-
-### Prerequisites
-
-- Python 3.11
-- Visual Studio Code
-- Git
-- MVTec AD dataset
+## 🚀 Installation and Execution
 
 ### 1. Clone the Repository
 
@@ -237,13 +251,13 @@ cd Automated-Visual-Quality-Inspection
 py -3.11 -m venv .venv
 ```
 
-Activate it:
+Activate the environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Required Libraries
+### 3. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
@@ -251,31 +265,23 @@ python -m pip install -r requirements.txt
 
 ### 4. Prepare the Dataset
 
-Download the MVTec AD dataset and extract its 15 product category folders into:
+Obtain the combined industrial components dataset and place the original images in the expected project directory structure.
 
-```text
-dataset/raw/
-```
+The dataset itself is not included in this GitHub repository.
 
-### 5. Execute the Workflow
+### 5. Execute the Notebooks
 
-Open the project in VS Code and run the notebooks in the following order:
+Open the repository in VS Code and execute the available notebooks in sequence:
 
-| Order | Notebook | Purpose |
-|---|---|---|
-| 01 | `01_dataset_analysis.ipynb` | Dataset exploration and analysis |
-| 02 | `02_dataset_splitting.ipynb` | Training, validation, and testing partition |
-| 03 | `03_image_preprocessing.ipynb` | Image conversion, resizing, and verification |
+1. Dataset analysis
+2. Dataset splitting
+3. Image preprocessing
 
-Select the `Python (Quality Inspection)` kernel when executing the notebooks.
+Select the appropriate Python environment as the Jupyter kernel.
 
-## 🔬 Reproducibility and Verification
+## ✅ Verification
 
-The project maintains metadata files for the combined dataset and each individual split.
-
-The fixed random state ensures reproducible dataset partitioning. Image verification checks ensure that the generated processed dataset follows the required dimensions and color format.
-
-For an additional check, the following Python code can be executed from the project root:
+The processed images can be checked using Python.
 
 ```python
 from pathlib import Path
@@ -283,63 +289,78 @@ from PIL import Image
 
 processed_dir = Path("dataset/processed")
 
-total = 0
+total_images = 0
 errors = 0
 
-for path in processed_dir.rglob("*.png"):
+for image_path in processed_dir.rglob("*.png"):
     try:
-        with Image.open(path) as img:
-            if img.size != (256, 256) or img.mode != "RGB":
+        with Image.open(image_path) as image:
+            if image.size != (256, 256):
                 errors += 1
-            total += 1
+
+            if image.mode != "RGB":
+                errors += 1
+
+            total_images += 1
+
     except Exception:
         errors += 1
 
-print("Images checked:", total)
+print("Total images:", total_images)
 print("Verification errors:", errors)
 ```
 
-## 🛣️ Future Development
+Expected verification:
 
-The current project establishes the dataset preparation stage. Potential extensions include:
-
-- [x] Industrial dataset organization
-- [x] Binary good/defective image classification dataset
-- [x] Dataset exploration and reporting
-- [x] Stratified data partitioning
-- [x] Image resizing and RGB conversion
-- [x] Pixel normalization demonstration
-- [x] Processed image verification
-- [ ] Deep learning-based defect classification
-- [ ] CNN architecture development
-- [ ] Model training and evaluation
-- [ ] Defect localization
-- [ ] Model performance comparison
-- [ ] Interactive visual inspection application
-
-## 📌 Current Project Status
-
-| Component | Status |
+| Property | Expected |
 |---|---|
-| Dataset Preparation | Completed |
+| Image dimensions | 256 × 256 |
+| Color representation | RGB |
+| Verification errors | 0 |
+
+## 🛣️ Future Scope
+
+The current implementation establishes the dataset preparation stage. Further development can extend the project into a complete automated inspection system.
+
+- [x] Dataset inspection
+- [x] Category-wise image analysis
+- [x] Good and defective image organization
+- [x] Combined dataset creation
+- [x] Dataset splitting
+- [x] Image resizing
+- [x] RGB conversion
+- [x] Image verification
+- [ ] CNN-based defect classification
+- [ ] Model training and validation
+- [ ] Model performance evaluation
+- [ ] Defect detection improvements
+- [ ] Deployment of an inspection application
+
+## 📌 Project Status
+
+| Development Stage | Status |
+|---|---|
+| Dataset Collection | Completed |
+| Dataset Combination | Completed |
 | Dataset Analysis | Completed |
 | Dataset Splitting | Completed |
 | Image Preprocessing | Completed |
 | Dataset Verification | Completed |
-| Deep Learning Model | Planned |
+| CNN Model Development | Planned |
+| Model Evaluation | Planned |
 
 ## 🏁 Conclusion
 
-This project establishes a structured foundation for industrial visual quality inspection by converting a multi-category image collection into a unified and standardized dataset.
+The project establishes a unified dataset preparation workflow for industrial visual quality inspection.
 
-A total of 5,320 images from 15 product categories have been organized into good and defective classes, partitioned into training, validation, and testing subsets, and processed into consistent 256 × 256 RGB images.
+By combining images from multiple component categories into good and defective classes, the dataset provides a common foundation for future automated defect classification.
 
-The successful verification of all processed images completes the current dataset preparation and preprocessing phase.
+The completed preprocessing workflow standardizes the images, organizes the dataset into training, validation, and testing subsets, and verifies the final image collection.
 
-**The prepared dataset can serve as the starting point for future automated defect classification experiments.**
+**The next development phase will focus on building a CNN-based system to distinguish defective components from non-defective components.**
 
 ---
 
-**Repository:** [Automated Visual Quality Inspection System](https://github.com/saipuneethrokkam/Automated-Visual-Quality-Inspection)
+⭐ Thank you for visiting this project!
 
-⭐ If you find this project interesting, feel free to explore the repository and give it a star!
+**Repository:** [Automated Visual Quality Inspection System](https://github.com/saipuneethrokkam/Automated-Visual-Quality-Inspection)
