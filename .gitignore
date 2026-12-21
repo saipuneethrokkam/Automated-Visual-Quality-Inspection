@@ -1,0 +1,21 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Dataset - Large Files
+dataset/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
